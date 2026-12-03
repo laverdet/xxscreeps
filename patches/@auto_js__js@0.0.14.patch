@@ -1,0 +1,42 @@
+diff --git a/cmake/EmbedContent.cmake b/cmake/EmbedContent.cmake
+index 7bcde882a366d83c0733dcd3e4acaf168bbf938e..735ae3f61a0a394a21ad3a7241204adbc626fbdc 100644
+--- a/cmake/EmbedContent.cmake
++++ b/cmake/EmbedContent.cmake
+@@ -24,7 +24,8 @@ function(target_embed_content TARGET FILE IDENTIFIER)
+ 	add_custom_command(
+ 		DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/${FILE}"
+ 		OUTPUT "${OUT_FILE}.c" "${OUT_FILE}.h"
+-		COMMAND sh -c "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/embed.sh ${CMAKE_CURRENT_SOURCE_DIR}/${FILE} ${OUT_FILE} ${IDENTIFIER}"
++		# npm strips the executable bit, so run the script via `sh` instead of by path
++		COMMAND sh "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/embed.sh" "${CMAKE_CURRENT_SOURCE_DIR}/${FILE}" "${OUT_FILE}" "${IDENTIFIER}"
+ 	)
+ 	set_source_files_properties("${OUT_FILE}.c" PROPERTIES GENERATED TRUE)
+ 	target_sources(${TARGET} PRIVATE "${OUT_FILE}.c")
+diff --git a/cmake/embed.sh b/cmake/embed.sh
+index 622c7b7c2bb65c5b59a5c4796822edfb2194e93c..4e7e12caef8beacbe44d51aad5fc304657383da0 100755
+--- a/cmake/embed.sh
++++ b/cmake/embed.sh
+@@ -1,11 +1,9 @@
+ #!/bin/sh
+ # ./embed.sh <source> <target> <variable>
++# Uses POSIX `od` instead of `xxd`. `xxd -i` output differs between implementations [vim's omits
++# the trailing comma, busybox's does not], and `xxd` is not installed everywhere.
+ set -eu
+-if ! command -v xxd >/dev/null; then
+-	echo "'xxd' not found in PATH" >&2
+-	exit 1
+-fi
+-SIZE=$(($(cat "$1" | wc -c) + 1))
++SIZE=$(($(wc -c < "$1") + 1))
+ 
+ cat <<EOF > "$2.h"
+ #pragma once
+@@ -21,6 +19,7 @@ EOF
+ cat <<EOF > "$2.c"
+ #include "$2.h"
+ const char $3[$SIZE] = {
+-$(xxd -i < "$1"), 0x00
++$(od -An -v -tx1 "$1" | sed 's/[0-9a-f][0-9a-f]/0x&,/g')
++0x00
+ };
+ EOF

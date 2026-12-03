@@ -1,7 +1,8 @@
+import type { AbstractModule } from '@isolated-vm/experimental';
 import * as crypto from 'node:crypto';
 import * as fs from 'node:fs/promises';
 import * as util from 'node:util';
-import { Agent, expect, expectComplete } from '@isolated-vm/experimental';
+import { Agent, Capability, expect, expectComplete } from '@isolated-vm/experimental';
 import { makeCachedLoader, makeLinker } from '@isolated-vm/experimental/utility/linker';
 import { resolve } from '@loaderkit/resolve/esm';
 import { defaultAsyncFileSystem } from '@loaderkit/resolve/fs';
@@ -135,16 +136,16 @@ if (process.argv.includes('--with-sandbox')) {
 	const hash = crypto.createHash('sha256');
 	const hook = expect(await realm.createCapability(
 		{
-			update: (result: unknown) => {
+			update: Capability.void((result: unknown) => {
 				const string = String(result);
 				hash.update(string);
 				if (log) {
 					console.log(util.inspect(JSON.parse(string), { depth: null, maxArrayLength: null }));
 				}
-			},
+			}),
 		},
 		{ origin: 'xxscreeps:pathfinder' }));
-	const resolver = async (specifier: string, referrer?: string) => {
+	const resolver = () => async (specifier: string, referrer?: string) => {
 		switch (specifier) {
 			case '#iv': return 'xxscreeps:pathfinder';
 			default: return async function() {
@@ -163,7 +164,7 @@ if (process.argv.includes('--with-sandbox')) {
 			}();
 		}
 	};
-	const loader = async (url: string) => {
+	const loader = () => async (url: string): Promise<AbstractModule> => {
 		switch (url) {
 			case 'xxscreeps:hook': return hook;
 			case 'xxscreeps:pathfinder': return expect(await pf.module.instantiate(realm));
@@ -197,7 +198,7 @@ if (process.argv.includes('--with-sandbox')) {
 	`));
 	const global = await realm.acquireGlobalObject();
 	await global.set('matrices', matrices);
-	await module.link(realm, makeLinker(resolver, makeCachedLoader(loader)));
+	await module.link(realm, makeLinker(resolver, makeCachedLoader(loader))(agent));
 	const start = process.hrtime();
 	expectComplete(await module.evaluate(realm));
 	const time = process.hrtime(start);

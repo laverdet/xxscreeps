@@ -1,8 +1,8 @@
 // Author: Marcel Laverdet <https://github.com/laverdet>
 // macos:
-// CXX=/opt/homebrew/Cellar/llvm/22.1.0/bin/clang++ cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_MODULE_PATH="$(pnpm exec auto_js_cmake_include)" -DCMAKE_CXX_STDLIB_MODULES_JSON=/opt/homebrew/opt/llvm/lib/c++/libc++.modules.json -G Ninja -B build && ninja -C build
+// CC=/opt/homebrew/Cellar/llvm/22.1.0/bin/clang CXX=/opt/homebrew/Cellar/llvm/22.1.0/bin/clang++ cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_MODULE_PATH="$(pnpm exec auto_js cmake-include)" -DCMAKE_CXX_STDLIB_MODULES_JSON=/opt/homebrew/opt/llvm/lib/c++/libc++.modules.json -G Ninja -B build && ninja -C build
 // linux:
-// CXX=clang++-22 cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_MODULE_PATH="$(pnpm exec auto_js_cmake_include)" -G Ninja -B build && ninja -C build
+// CC=clang-22 CXX=clang++-22 cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_MODULE_PATH="$(pnpm exec auto_js cmake-include)" -G Ninja -B build && ninja -C build
 
 // NODE_OPTIONS='--no-node-snapshot --experimental-vm-modules --enable-source-maps' lldb-22 node packages/xxscreeps/bin/xxscreeps.js test
 #include "nan.h"
@@ -28,7 +28,7 @@ class room_callback_type {
 
 		auto operator()(room_location_t room) -> room_callback_result_type {
 			if (maybe_room_callback.IsEmpty()) {
-				return std::monostate{};
+				return js::undefined{};
 			} else {
 				return maybe_room_callback->call<room_callback_result_type>(*lock_, room);
 			}

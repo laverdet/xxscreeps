@@ -42,7 +42,7 @@ class napi_room_callback {
 			if (maybe_room_callback) {
 				return maybe_room_callback->call<room_callback_result_type>(*lock_, room);
 			} else {
-				return std::monostate{};
+				return js::undefined{};
 			}
 		}
 
@@ -63,7 +63,7 @@ class isolated_vm_room_callback {
 			if (maybe_room_callback) {
 				return maybe_room_callback->call<room_callback_result_type>(*lock_, room);
 			} else {
-				return std::monostate{};
+				return js::undefined{};
 			}
 		}
 

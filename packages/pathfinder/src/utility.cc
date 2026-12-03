@@ -128,8 +128,8 @@ export template <class... Type>
 class resource_recursion_stack {
 	public:
 		constexpr auto operator()(const auto& callback) -> decltype(auto) {
-			auto index = index_++;
-			auto after = util::scope_exit{[ & ] { --index_; }};
+			auto index = index_;
+			auto scope_index = util::scope_stack{index_, index + 1};
 			return util::template_switch(
 				index,
 				util::sequence_cw<sizeof...(Type)>,

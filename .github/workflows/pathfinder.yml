@@ -14,7 +14,7 @@ on:
 
 jobs:
   build:
-    name: Build [${{ matrix.host.triplet }}]
+    name: Build [${{ matrix.host.platform }}]
     strategy:
       fail-fast: false
       matrix:
@@ -22,29 +22,29 @@ jobs:
           # aarch64
           - runs-on: ubuntu-24.04-arm
             container: alpine:edge
-            triplet: aarch64-alpine-linux-musl
+            platform: linux-arm64-musl
           - runs-on: macos-15
-            platform: darwin
-            triplet: aarch64-apple-darwin
+            os: darwin
+            platform: darwin-arm64
           - runs-on: ubuntu-24.04-arm
             container: debian:sid
-            triplet: aarch64-unknown-linux-gnu
+            platform: linux-arm64-gnu
           # x86_64
           - runs-on: ubuntu-24.04
             container: alpine:edge
-            triplet: x86_64-alpine-linux-musl
+            platform: linux-x64-musl
           - runs-on: windows-2025
-            platform: windows
-            triplet: x86_64-pc-windows
+            os: windows
+            platform: win32-x64
           - runs-on: ubuntu-24.04
             container: debian:sid
-            triplet: x86_64-unknown-linux-gnu
+            platform: linux-x64-gnu
     runs-on: ${{ matrix.host.runs-on }}
     container: ${{ matrix.host.container }}
 
     steps:
       # Fix Alpine on aarch64
-      - if: matrix.host.triplet == 'aarch64-alpine-linux-musl'
+      - if: matrix.host.platform == 'linux-arm64-musl'
         name: Alpine aarch64 Fix
         uses: laverdet/alpine-arm64@v1
 
@@ -67,6 +67,7 @@ jobs:
             nodejs
             npm
           export: |
+            CC=clang-22
             CXX=clang++-22
             LLVM_PROFDATA=llvm22-profdata
 
@@ -87,10 +88,11 @@ jobs:
             ninja-build
             npm
           export: |
+            CC=clang-22
             CXX=clang++-22
             LLVM_PROFDATA=llvm-profdata-22
 
-      - if: matrix.host.platform == 'darwin'
+      - if: matrix.host.os == 'darwin'
         name: Toolchain [macOS]
         run: |
           # https://github.com/orgs/Homebrew/discussions/5602
@@ -99,23 +101,24 @@ jobs:
           # https://github.com/Homebrew/homebrew-core/issues/221782#issuecomment-3245658786
           ln -s $(brew --prefix)/etc/clang ~/.config/clang
           LLVM=$(brew --prefix llvm)
+          echo "CC=$LLVM/bin/clang" >> "$GITHUB_ENV"
           echo "CXX=$LLVM/bin/clang++" >> "$GITHUB_ENV"
           echo "LLVM_PROFDATA=$LLVM/bin/llvm-profdata" >> "$GITHUB_ENV"
           echo "ECO_STD=$LLVM/lib/c++/libc++.modules.json" >> "$GITHUB_ENV"
 
-      - if: matrix.host.platform == 'windows'
+      - if: matrix.host.os == 'windows'
         name: Toolchain [Windows]
         uses: laverdet/install@v1
         with:
           tool: /c/msys64/usr/bin/pacman
           packages: |
             mingw-w64-%a-boost
-            mingw64/mingw-w64-%a-cmake>=4.4.0
+            mingw64/mingw-w64-%a-cmake
             mingw64/mingw-w64-%a-ninja
           path: |
             /c/msys64/usr/bin
             /c/msys64/mingw64/bin
-      - if: matrix.host.platform == 'windows'
+      - if: matrix.host.os == 'windows'
         name: Toolchain [Windows]
         shell: bash
         run: |
@@ -125,6 +128,7 @@ jobs:
           clang++ --version || true
           # Install updated LLVM (and hide spammy progress bar)
           winget install --accept-source-agreements --silent -e --id=LLVM.LLVM --version=22.1.6 | tr '\r' '\n' | grep -Ev --line-buffered '^[ -\/|]+$'
+          echo "CC=clang.exe" >> "$GITHUB_ENV"
           echo "CXX=clang++.exe" >> "$GITHUB_ENV"
           echo "LLVM_PROFDATA=llvm-profdata.exe" >> "$GITHUB_ENV"
           echo ::endgroup::
@@ -146,7 +150,7 @@ jobs:
             },
             "modules": [
               { "logical-name": "std", "is-std-library": true, "source-path": $(cygpath -w "$MSVC_PATH/modules/std.ixx" | internal_escape | json_string) },
-              { "logical-name": "std", "is-std-library": true, "source-path": $(cygpath -w "$MSVC_PATH/modules/std.compat.ixx" | internal_escape | json_string) }
+              { "logical-name": "std.compat", "is-std-library": true, "source-path": $(cygpath -w "$MSVC_PATH/modules/std.compat.ixx" | internal_escape | json_string) }
             ]
           }
           EOF
@@ -180,6 +184,7 @@ jobs:
         working-directory: packages/pathfinder
         run: |
           set -ux
+          export CC=$(command -v "$CC")
           export CXX=$(command -v "$CXX")
 
           # Generate PGO instrumentation
@@ -187,7 +192,7 @@ jobs:
             PGO_OUT="$PWD/pgo"
             cmake \
               -DCMAKE_BUILD_TYPE=Release \
-              -DCMAKE_MODULE_PATH="$(pnpm exec auto_js_cmake_include)" \
+              -DCMAKE_MODULE_PATH="$(pnpm exec auto_js cmake-include)" \
               -DNODE_VERSION=26.10.0 \
               -DPGO_OUT="$PGO_OUT" \
               ${ECO_STD:+"-DCMAKE_CXX_STDLIB_MODULES_JSON=${ECO_STD}"} \
@@ -196,12 +201,13 @@ jobs:
             if ninja -C build; then
               pnpm -C ../xxscreeps install '@xxscreeps/pathfinder@workspace:^'
               pnpm -C ../xxscreeps install "@isolated-vm/experimental@$(jq -r .version node_modules/@isolated-vm/experimental/package.json)"
-              npx xxscreeps initialize --preset=steam
+              # TODO: remove workaround for windows nodejs 26.14.0
+              pnpm exec xxscreeps initialize --preset=steam
               cp screeps/shard0/terrain .
               # classic v8 + isolated-vm module
               node --import xxscreeps/loader ../xxscreeps/dist/driver/pathfinder/profile.js
               # TODO: (segfault on alpine & windows)
-              if [ "${{ matrix.host.container }}" != "alpine:edge" ] && [ "${{ matrix.host.platform }}" != "windows" ]; then
+              if [ "${{ matrix.host.container }}" != "alpine:edge" ] && [ "${{ matrix.host.os }}" != "windows" ]; then
                 # auto_js napi module
                 node --import xxscreeps/loader ../xxscreeps/dist/driver/pathfinder/profile.js --sandbox experimental
                 # '@isolated-vm/experimental' sandbox module
@@ -218,7 +224,7 @@ jobs:
           # Build, maybe with PGO instrumentation
           cmake \
             -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_MODULE_PATH="$(pnpm exec auto_js_cmake_include)" \
+            -DCMAKE_MODULE_PATH="$(pnpm exec auto_js cmake-include)" \
             -DNODE_VERSION=26.10.0 \
             ${ECO_STD:+"-DCMAKE_CXX_STDLIB_MODULES_JSON=${ECO_STD}"} \
             ${PGO_OUT:+"-DPGO_IN=${PGO_OUT}"} \
@@ -234,8 +240,8 @@ jobs:
       # Upload build artifacts
       - uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.host.triplet }}
-          path: packages/pathfinder/module/node_modules/@xxscreeps
+          name: ${{ matrix.host.platform }}
+          path: packages/pathfinder/module/node_modules/@xxscreeps/pathfinder-${{ matrix.host.platform }}
           if-no-files-found: error
 
       # Console on failure
@@ -243,7 +249,7 @@ jobs:
         uses: laverdet/console@v1
 
   test:
-    name: Test [${{ matrix.host.triplet }}]
+    name: Test [${{ matrix.host.platform }}]
     needs: build
     strategy:
       fail-fast: false
@@ -253,26 +259,26 @@ jobs:
           # aarch64
           - runs-on: ubuntu-24.04-arm
             container: alpine:3
-            triplet: aarch64-alpine-linux-musl
+            platform: linux-arm64-musl
           - runs-on: macos-15
-            platform: darwin
-            triplet: aarch64-apple-darwin
+            os: darwin
+            platform: darwin-arm64
           - runs-on: ubuntu-24.04-arm
-            triplet: aarch64-unknown-linux-gnu
+            platform: linux-arm64-gnu
           # x86_64
           - runs-on: ubuntu-24.04
             container: alpine:3
-            triplet: x86_64-alpine-linux-musl
+            platform: linux-x64-musl
           - runs-on: windows-2025
-            platform: windows
-            triplet: x86_64-pc-windows
+            os: windows
+            platform: win32-x64
           - runs-on: ubuntu-24.04
-            triplet: x86_64-unknown-linux-gnu
+            platform: linux-x64-gnu
     runs-on: ${{ matrix.host.runs-on }}
     container: ${{ matrix.host.container }}
 
     steps:
-      - if: matrix.host.triplet == 'aarch64-alpine-linux-musl'
+      - if: matrix.host.platform == 'linux-arm64-musl'
         uses: laverdet/alpine-arm64@v1
 
       # Install nodejs
@@ -301,8 +307,8 @@ jobs:
           pnpm run -s build
       - uses: actions/download-artifact@v8
         with:
-          name: ${{ matrix.host.triplet }}
-          path: packages/pathfinder/module/node_modules/@xxscreeps
+          name: ${{ matrix.host.platform }}
+          path: packages/pathfinder/module/node_modules/@xxscreeps/pathfinder-${{ matrix.host.platform }}
 
       # Test
       - shell: sh
@@ -347,21 +353,7 @@ jobs:
       - id: artifacts
         uses: actions/download-artifact@v8
         with:
-          path: packages/pathfinder/artifacts
-
-      # Assemble @xxscreeps/pathfinder
-      - name: Assemble '@xxscreeps/pathfinder'
-        working-directory: packages/pathfinder
-        run: |
-          set -ux
-          npx napi create-npm-dirs
-          npx napi artifacts
-          for PLATFORM in $(ls npm); do
-            ARTIFACT=iv.$PLATFORM.node
-            cp artifacts/*/pathfinder-$PLATFORM/$ARTIFACT npm/$PLATFORM/
-            PACKAGE=$(jq '.files += [ "'"$ARTIFACT"'" ]' npm/$PLATFORM/package.json)
-            (set +x; echo "$PACKAGE" > npm/$PLATFORM/package.json)
-          done
+          path: ${{ runner.temp }}/artifacts
 
       # Publish
       - if: github.repository == 'laverdet/xxscreeps' && github.ref_name == 'main' && github.event_name == 'push'
@@ -370,14 +362,14 @@ jobs:
         working-directory: packages/pathfinder
         shell: sh
         env:
+          AUTO_JS_ARTIFACTS: ${{ steps.artifacts.outputs.download-path }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: pnpm publish --filter . --no-git-checks --provenance
       - if: steps.publish.outcome == 'skipped'
         name: Publish [Dry Run]
         working-directory: packages/pathfinder
         shell: sh
-        run: |
-          pnpm publish --dry-run --filter . --ignore-scripts --no-git-checks
-          for ii in $(ls npm); do
-            pnpm -C "npm/$ii" pack
-          done
+        env:
+          AUTO_JS_ARTIFACTS: ${{ steps.artifacts.outputs.download-path }}
+          AUTO_JS_DRY_RUN: 1
+        run: pnpm publish --dry-run --filter . --no-git-checks

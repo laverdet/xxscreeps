@@ -1,4 +1,4 @@
-import type { MaybeCompletionOf, Module, Realm, Reference } from '@isolated-vm/experimental';
+import type { AbstractModule, CompilerAgent, Module, Realm, Reference } from '@isolated-vm/experimental';
 import type { Sandbox, TickCompletion } from 'xxscreeps/driver/sandbox/index.js';
 import type { InitializationPayload, TickPayload } from 'xxscreeps/engine/runner/index.js';
 import * as fs from 'node:fs/promises';
@@ -18,7 +18,7 @@ type Runtime = typeof import('xxscreeps/driver/sandbox/experimental/runtime.js')
 // Resolve specifier & referrer to canonical URL
 const resolver = function() {
 	const cache = new Map<string, Promise<string>>();
-	return async (specifier: string, referrer?: string) => {
+	return () => async (specifier: string, referrer?: string) => {
 		const key = `${referrer ?? ''}::${specifier}`;
 		switch (specifier) {
 			case '#iv': return 'xxscreeps:pathfinder';
@@ -52,8 +52,8 @@ const makeLoader = function() {
 	}
 	const cache = new Map<string, ModuleSourceTextRecord>();
 	const xxPath = new URL('../../..', import.meta.url).href;
-	return (agent: Agent, realm: Realm) =>
-		async (url: string) => {
+	return (realm: Realm) => (agent: CompilerAgent) =>
+		async (url: string): Promise<AbstractModule> => {
 			if (url === 'xxscreeps:pathfinder') {
 				return expect(await pf.module.instantiate(realm));
 			} else {
@@ -101,9 +101,8 @@ export class ExperimentalSandbox implements Sandbox {
 		// Load & link game runtime modules
 		const agent = await Agent.create();
 		const realm = expect(await agent.createRealm());
-		const loader = makeCachedLoader(makeLoader(agent, realm));
-		const linker = makeLinker(resolver, loader);
-		const module = await loader(await resolver('xxscreeps/driver/sandbox/experimental/runtime.js')) as Module;
+		const linker = makeLinker(resolver, makeCachedLoader(makeLoader(realm)))(agent);
+		const module = await linker('xxscreeps/driver/sandbox/experimental/runtime.js', undefined) as Module;
 		await module.link(realm, linker);
 		await module.evaluate(realm);
 
@@ -128,7 +127,7 @@ export class ExperimentalSandbox implements Sandbox {
 	}
 
 	async run(args: TickPayload): Promise<TickCompletion> {
-		const completion = await this.tick.invoke([ args ]) as MaybeCompletionOf<TickCompletion>;
+		const completion = await this.tick.invoke([ args ]);
 		if (completion) {
 			if (completion.complete) {
 				return completion.result;

@@ -8,7 +8,7 @@
   "scripts": {
     "build": "tsc -b",
     "lint": "eslint --max-warnings 0 packages",
-    "test": "npx xxscreeps test",
+    "test": "xxscreeps test",
     "watch": "tsc -b -w"
   },
   "dependencies": {
