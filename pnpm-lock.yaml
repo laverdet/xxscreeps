@@ -145,8 +145,8 @@ importers:
         specifier: workspace:*
         version: link:../lodash3
       '@xxscreeps/pathfinder':
-        specifier: 0.5.1
-        version: 0.5.1(@isolated-vm/experimental@0.0.16)
+        specifier: workspace:*
+        version: link:../pathfinder
       acorn:
         specifier: 8.9.0
         version: 8.9.0
@@ -895,45 +895,6 @@ packages:
 
   '@xtuc/long@4.2.2':
     resolution: {integrity: sha512-NuHqBY1PB/D8xU6s/thBgOAiAP7HOYDQ32+BFZILJ8ivkUkAHQnWfn6WhL79Owj1qmUnoN/YPhktdIoucipkAQ==}
-
-  '@xxscreeps/pathfinder-darwin-arm64@0.5.1':
-    resolution: {integrity: sha512-f2yCXDiaO8+ALyf/U6wsA0KHkx7mRVG4vkHKYh9Fe4739dGMj+vh8HYVkbgBd+cb51glVVWucvd5H81D+BN1xQ==}
-    cpu: [arm64]
-    os: [darwin]
-
-  '@xxscreeps/pathfinder-linux-arm64-gnu@0.5.1':
-    resolution: {integrity: sha512-BhUgfGYy0443UXVHw7/qOonVmEHZbhjCQtcJ/As9ZfeYTmmDFJQdPEWCUR0N+jGEOIakseIEf24jZ8G1NAANDQ==}
-    cpu: [arm64]
-    os: [linux]
-    libc: [glibc]
-
-  '@xxscreeps/pathfinder-linux-arm64-musl@0.5.1':
-    resolution: {integrity: sha512-B9c95oMaWPL3Hc0sXd9P3EAsT6oSQHVrd5L/IrUDxrThncQx4W+OeAVAUu2IkWw2TuQiOYmgbF/au7NFo5NrBA==}
-    cpu: [arm64]
-    os: [linux]
-    libc: [musl]
-
-  '@xxscreeps/pathfinder-linux-x64-gnu@0.5.1':
-    resolution: {integrity: sha512-zwcpWRio9V9sKtg304CHI2W6v9dEZInfN3P4wyg1raZGXot5+LZ4p1HxQeej8g2GrRTst8ZsPAT+/BvPqekGHA==}
-    cpu: [x64]
-    os: [linux]
-    libc: [glibc]
-
-  '@xxscreeps/pathfinder-linux-x64-musl@0.5.1':
-    resolution: {integrity: sha512-oXnYA1Kv8iAVToHoLqV9dkdmf7FEyj5HYydelVUcDwtLxt1DsfWV/fzWAQGopZymrNUMpY+dQaB6SjH9/PN9mg==}
-    cpu: [x64]
-    os: [linux]
-    libc: [musl]
-
-  '@xxscreeps/pathfinder-win32-x64@0.5.1':
-    resolution: {integrity: sha512-ye1i+5lKMEX4kyk/947b4Fc/ACYirtm3F6xHzUY0vl/j9fvHjAoeQ0Z1bs7SC+uH3nkuvsCeD6i874YMWTgw7g==}
-    cpu: [x64]
-    os: [win32]
-
-  '@xxscreeps/pathfinder@0.5.1':
-    resolution: {integrity: sha512-AcTw18BmwgE0jV5IFuINIV/9Vw8x+J4ZfO3Z3gV216H9QNI4RKEGumdU34cd7lqYfjqxtlZLPREoKLojdRZ6yQ==}
-    peerDependencies:
-      '@isolated-vm/experimental': ^0.0.15
 
   abab@2.0.6:
     resolution: {integrity: sha512-j2afSsaIENvHZN2B8GOpF566vZ5WVk5opAiMTvWgaQT8DkbOqsTfvNAvHoRGU2zzP8cPoqys+xHTRDWW8L+/BA==}
@@ -3524,35 +3485,6 @@ snapshots:
   '@xtuc/ieee754@1.2.0': {}
 
   '@xtuc/long@4.2.2': {}
-
-  '@xxscreeps/pathfinder-darwin-arm64@0.5.1':
-    optional: true
-
-  '@xxscreeps/pathfinder-linux-arm64-gnu@0.5.1':
-    optional: true
-
-  '@xxscreeps/pathfinder-linux-arm64-musl@0.5.1':
-    optional: true
-
-  '@xxscreeps/pathfinder-linux-x64-gnu@0.5.1':
-    optional: true
-
-  '@xxscreeps/pathfinder-linux-x64-musl@0.5.1':
-    optional: true
-
-  '@xxscreeps/pathfinder-win32-x64@0.5.1':
-    optional: true
-
-  '@xxscreeps/pathfinder@0.5.1(@isolated-vm/experimental@0.0.16)':
-    dependencies:
-      '@isolated-vm/experimental': 0.0.16
-    optionalDependencies:
-      '@xxscreeps/pathfinder-darwin-arm64': 0.5.1
-      '@xxscreeps/pathfinder-linux-arm64-gnu': 0.5.1
-      '@xxscreeps/pathfinder-linux-arm64-musl': 0.5.1
-      '@xxscreeps/pathfinder-linux-x64-gnu': 0.5.1
-      '@xxscreeps/pathfinder-linux-x64-musl': 0.5.1
-      '@xxscreeps/pathfinder-win32-x64': 0.5.1
 
   abab@2.0.6: {}
 
