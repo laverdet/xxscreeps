@@ -130,9 +130,9 @@ js::napi::napi_js_module module_namespace{
 		constexpr auto search = ::search<const environment::lock&, napi::local_of, napi::value_of, napi_room_callback>;
 		return std::tuple{
 			std::in_place,
-			std::pair{util::cw<"loadTerrain">, js::free_function{load_terrain}},
-			std::pair{util::cw<"search">, js::free_function{search}},
-			std::pair{util::cw<"version">, 12},
+			std::pair{util::str<"loadTerrain">, js::free_function{load_terrain}},
+			std::pair{util::str<"search">, js::free_function{search}},
+			std::pair{util::str<"version">, 12},
 		};
 	}
 };
@@ -144,8 +144,8 @@ isolated_vm::addon sandbox_namespace{
 		constexpr auto search = ::search<const isolated_vm::runtime_lock&, isolated_vm::local_of, isolated_vm::value_of, isolated_vm_room_callback>;
 		return std::tuple{
 			std::in_place,
-			std::pair{util::cw<"search">, js::free_function{search}},
-			std::pair{util::cw<"version">, 12},
+			std::pair{util::str<"search">, js::free_function{search}},
+			std::pair{util::str<"version">, 12},
 		};
 	}
 };

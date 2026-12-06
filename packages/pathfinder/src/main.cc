@@ -99,9 +99,9 @@ EXPORT ISOLATED_VM_MODULE void InitForContext(v8::Isolate* isolate, v8::Local<v8
 		context_witness,
 		target,
 		std::tuple{
-			std::pair{util::cw<"search">, js::free_function{search}},
-			std::pair{util::cw<"loadTerrain">, js::free_function{load_terrain}},
-			std::pair{util::cw<"version">, 12},
+			std::pair{util::str<"search">, js::free_function{search}},
+			std::pair{util::str<"loadTerrain">, js::free_function{load_terrain}},
+			std::pair{util::str<"version">, 12},
 		}
 	);
 }

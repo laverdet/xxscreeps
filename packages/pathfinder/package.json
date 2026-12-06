@@ -31,12 +31,12 @@
     "prepublishOnly": "auto_js prepublish"
   },
   "peerDependencies": {
-    "@isolated-vm/experimental": "^0.0.15"
+    "@isolated-vm/experimental": "^0.0.16"
   },
   "devDependencies": {
-    "@auto_js/js": "^0.0.14",
-    "@auto_js/napi": "^0.0.14",
-    "@auto_js/v8": "^0.0.14",
+    "@auto_js/js": "^0.0.15",
+    "@auto_js/napi": "^0.0.15",
+    "@auto_js/v8": "^0.0.15",
     "@types/node": "~26.6.4",
     "isolated-vm": "7.0.1",
     "nan": "2.29.0"

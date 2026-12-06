@@ -12,8 +12,8 @@ export class heuristic_t {
 				world_position_t pos;
 
 				constexpr static auto struct_template = js::struct_template{
-					js::struct_member{util::cw<"pos">, &goal_t::pos},
-					js::struct_member{util::cw<"range">, &goal_t::range},
+					js::struct_member{util::str<"pos">, &goal_t::pos},
+					js::struct_member{util::str<"range">, &goal_t::range},
 				};
 		};
 

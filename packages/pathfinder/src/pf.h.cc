@@ -47,8 +47,8 @@ struct room_entry {
 		terrain_span_type terrain;
 
 		constexpr static auto struct_template = js::struct_template{
-			js::struct_member{util::cw<"room">, &room_entry::room},
-			js::struct_member{util::cw<"terrain">, &room_entry::terrain},
+			js::struct_member{util::str<"room">, &room_entry::room},
+			js::struct_member{util::str<"terrain">, &room_entry::terrain},
 		};
 };
 export using world_type = std::vector<room_entry>;
@@ -102,10 +102,10 @@ export struct result {
 		bool incomplete{};
 
 		constexpr static auto struct_template = js::struct_template{
-			js::struct_member{util::cw<"cost">, &result::cost},
-			js::struct_member{util::cw<"incomplete">, &result::incomplete},
-			js::struct_member{util::cw<"ops">, &result::ops},
-			js::struct_member{util::cw<"path">, &result::path},
+			js::struct_member{util::str<"cost">, &result::cost},
+			js::struct_member{util::str<"incomplete">, &result::incomplete},
+			js::struct_member{util::str<"ops">, &result::ops},
+			js::struct_member{util::str<"path">, &result::path},
 		};
 };
 

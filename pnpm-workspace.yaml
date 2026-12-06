@@ -26,8 +26,6 @@ minimumReleaseAgeExclude:
   - 'ivm-inspect@6.0.0'
 
 patchedDependencies:
-  '@auto_js/js@0.0.14': patches/@auto_js__js@0.0.14.patch
-  '@auto_js/v8@0.0.14': patches/@auto_js__v8@0.0.14.patch
   lodash-es: patches/lodash-es.patch
 
 storeDir: ./.pnpm-store
