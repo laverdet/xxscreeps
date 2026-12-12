@@ -1,7 +1,7 @@
 {
   "name": "@xxscreeps/pathfinder",
   "type": "module",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "exports": {
     ".": "./dist/pf.js",
     "./isolated-v8": "./module/isolated-v8.js",
