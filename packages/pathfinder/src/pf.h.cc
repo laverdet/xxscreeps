@@ -166,7 +166,7 @@ struct node_delegate {
 };
 
 // Collect everything above into an instantiable implementation
-export template <auto Check, class Callback, std::size_t RoomCapacity>
+export template <class Callback, std::size_t RoomCapacity>
 class pathfinder {
 	public:
 		auto search(Callback room_callback, world_position_t origin, heuristic_t heuristic, const options& options) -> std::optional<result>;

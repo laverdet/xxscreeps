@@ -133,10 +133,6 @@ if (privateIsolatedTransform !== -1) {
 }
 const data: LoaderConfig = {
 	mods: mods.map(mod => ({ ...mod, types: undefined })),
-	pathfinder:
-	 rawConfig.runner?.sandbox === 'experimental'
-	 	? '@xxscreeps/pathfinder/iv'
-	 	: '@xxscreeps/pathfinder',
 	...privateTransform !== -1 && {
 		privateTransformBase: new URL('..', import.meta.url).href,
 	},

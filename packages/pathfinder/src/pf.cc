@@ -129,8 +129,8 @@ auto node_delegate<Heap>::push_node(indexed_position_t node, pos_index_t parent_
 }
 
 // Perform the search~
-template <auto Check, class Callback, std::size_t RoomCapacity>
-auto pathfinder<Check, Callback, RoomCapacity>::search(
+template <class Callback, std::size_t RoomCapacity>
+auto pathfinder<Callback, RoomCapacity>::search(
 	Callback room_callback,
 	world_position_t origin,
 	heuristic_t heuristic,
@@ -250,7 +250,7 @@ auto pathfinder<Check, Callback, RoomCapacity>::search(
 		auto dispatch = [ &, iterate ](auto algorithm) mutable -> void {
 			while (ops_remaining > 0 && iterate(algorithm)) {
 				--ops_remaining;
-				Check();
+				delegate.room_callback.check_termination();
 			}
 		};
 		if (delegate.heuristic_weight == 1) {

@@ -55,6 +55,8 @@ add_link_options(-Wl,--icf=all)
 if(LINUX)
 	# Not supported in ld64 [darwin], or lld-link [windows]
 	add_link_options(-Wl,--gc-sections)
+	# TODO: auto_js `std::format` dep
+	add_link_options(-static-libstdc++)
 endif()
 
 # performance-guided optimizations
@@ -78,23 +80,21 @@ if(NOT DEFINED TRIPLET)
 	set(TRIPLET "${TRIPLET}" CACHE STRING "")
 endif()
 set(pathfinder "pf.${TRIPLET}")
-set(pathfinder_iv "iv.${TRIPLET}")
 set(node_modules "${CMAKE_SOURCE_DIR}/module/node_modules/@xxscreeps/pathfinder-${TRIPLET}")
 
-# nodejs + legacy isolated-vm target
+# nodejs, @isolated-vm/experimental & legacy isolated-vm module, three-way module
 add_library(${pathfinder} SHARED)
 add_custom_target(pf)
 add_dependencies(pf ${pathfinder})
-set_target_properties(${pathfinder} PROPERTIES PREFIX "" SUFFIX ".node")
+set_target_properties(${pathfinder} PROPERTIES PREFIX "" SUFFIX ".node" SKIP_BUILD_RPATH TRUE)
 
-# auto_js & napi (which provides v8) configuration
 include(FindNpmPackage)
 set(NAPI_VERSION 10)
-set(EXPORT_IS_EXPORT ON)
-find_package_from_npm(@auto_js/napi)
+set(EXPORT_IS_EXPORT OFF)
+find_package_from_npm(@auto_js/napi PROPAGATE napi_js)
 find_package_from_npm(@auto_js/v8 PROPAGATE auto_js v8_js)
-target_compile_definitions(${pathfinder} PRIVATE EXPORT_IS_EXPORT)
-target_link_libraries(${pathfinder} PRIVATE ${auto_js} ${v8_js} nodejs utility_js)
+find_package_from_npm(@isolated-vm/experimental PROPAGATE isolated_vm)
+target_link_libraries(${pathfinder} PRIVATE ${auto_js} ${napi_js} ${v8_js} ${isolated_vm} nodejs utility_js)
 
 # sources
 target_sources(${pathfinder}
@@ -113,63 +113,8 @@ target_sources(${pathfinder}
 		src/main.cc
 )
 
-# nan
-if(NOT DEFINED NAN_LOCATION)
-	execute_process(COMMAND sh -c "node -e 'require(\"nan\")'" OUTPUT_STRIP_TRAILING_WHITESPACE OUTPUT_VARIABLE NAN_LOCATION RESULT_VARIABLE RESULT)
-	if(NOT RESULT STREQUAL 0)
-		message(FATAL_ERROR "Failed to find 'nan'")
-	endif()
-	set(NAN_LOCATION "${NAN_LOCATION}" CACHE STRING "")
-	message(STATUS "Found 'nan' at ${NAN_LOCATION}")
-endif()
-target_include_directories(${pathfinder} SYSTEM PRIVATE "${NAN_LOCATION}")
-
-# isolated-vm
-if(NOT DEFINED ISOLATED_VM_LOCATION)
-	execute_process(COMMAND sh -c "node -e 'require(\"isolated-vm/include\")'" OUTPUT_STRIP_TRAILING_WHITESPACE OUTPUT_VARIABLE ISOLATED_VM_LOCATION RESULT_VARIABLE RESULT)
-	if(NOT RESULT STREQUAL 0)
-		message(FATAL_ERROR "Failed to find 'isolated-vm'")
-	endif()
-	message(STATUS "Found 'isolated-vm' at ${ISOLATED_VM_LOCATION}")
-	set(ISOLATED_VM_LOCATION "${ISOLATED_VM_LOCATION}" CACHE STRING "")
-endif()
-target_include_directories(${pathfinder} SYSTEM PRIVATE "${ISOLATED_VM_LOCATION}")
-
 # copy to destination
 add_custom_command(TARGET ${pathfinder} PRE_BUILD COMMAND ${CMAKE_COMMAND} -E make_directory "${node_modules}")
 add_custom_command(
 	TARGET ${pathfinder} POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy
 	"$<TARGET_FILE:${pathfinder}>" "${node_modules}/")
-
-# @isolated-vm/experimental target
-# nb: The invocation here is a bit strange because we want a napi module & isolated-vm module in the
-# same dylib. For only one or the other `AUTO_JS_PREFIX` would not be needed.
-set(AUTO_JS_PREFIX isolated_)
-set(EXPORT_IS_EXPORT OFF)
-find_package_from_npm(@auto_js/napi AS @auto_js/isolated_napi PROPAGATE napi_js)
-find_package_from_npm(@isolated-vm/experimental PROPAGATE auto_js)
-add_library(${pathfinder_iv} SHARED)
-add_custom_target(iv)
-add_dependencies(iv ${pathfinder_iv})
-set_target_properties(${pathfinder_iv} PROPERTIES PREFIX "" SUFFIX ".node" SKIP_BUILD_RPATH TRUE)
-target_link_libraries(${pathfinder_iv} PRIVATE ${auto_js} ${napi_js} isolated_vm utility_js)
-
-target_sources(${pathfinder_iv}
-	PUBLIC FILE_SET CXX_MODULES FILES
-		src/astar.cc
-		src/heap.cc
-		src/heuristic.cc
-		src/jps.cc
-		src/open-closed.cc
-		src/pf.cc
-		src/pf.h.cc
-		src/position.cc
-		src/room.cc
-		src/utility.cc
-	PRIVATE
-		src/iv.cc
-)
-add_custom_command(TARGET ${pathfinder_iv} PRE_BUILD COMMAND ${CMAKE_COMMAND} -E make_directory "${node_modules}")
-add_custom_command(
-	TARGET ${pathfinder_iv} POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy
-	"$<TARGET_FILE:${pathfinder_iv}>" "${node_modules}/")

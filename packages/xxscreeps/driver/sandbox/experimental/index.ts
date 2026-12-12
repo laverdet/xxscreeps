@@ -3,10 +3,10 @@ import type { Sandbox, TickCompletion } from 'xxscreeps/driver/sandbox/index.js'
 import type { InitializationPayload, TickPayload } from 'xxscreeps/engine/runner/index.js';
 import * as fs from 'node:fs/promises';
 import { Agent, expect, expectComplete } from '@isolated-vm/experimental';
-import { makeCachedLoader, makeLinker } from '@isolated-vm/experimental/utility/linker';
+import { bindLinker, makeCachedLoader } from '@isolated-vm/experimental/utility/linker';
 import { resolve } from '@loaderkit/resolve/esm';
 import { defaultAsyncFileSystem } from '@loaderkit/resolve/fs';
-import * as pf from '@xxscreeps/pathfinder/iv';
+import { module as pathfinderModule } from '@xxscreeps/pathfinder/isolated-v8';
 import { makeModSourceText } from 'xxscreeps/config/loader.js';
 import { mods } from 'xxscreeps/config/mods.js';
 import { privateTransformLoader } from 'xxscreeps/driver/private/transform.js';
@@ -18,17 +18,16 @@ type Runtime = typeof import('xxscreeps/driver/sandbox/experimental/runtime.js')
 // Resolve specifier & referrer to canonical URL
 const resolver = function() {
 	const cache = new Map<string, Promise<string>>();
-	return () => async (specifier: string, referrer?: string) => {
+	return async (specifier: string, referrer?: string) => {
 		const key = `${referrer ?? ''}::${specifier}`;
 		switch (specifier) {
-			case '#iv': return 'xxscreeps:pathfinder';
+			case '#pf': return 'xxscreeps:pathfinder';
 			case 'xxscreeps:mods/constants': return 'xxscreeps:mods/constants';
 			case 'xxscreeps:mods/game': return 'xxscreeps:mods/game';
 			case 'xxscreeps:packages': return 'xxscreeps:packages';
 			default: return getOrSet(cache, key, async () => {
 				const alias = function() {
 					switch (specifier) {
-						case '@xxscreeps/pathfinder': return '@xxscreeps/pathfinder/iv';
 						case 'tslib': return 'tslib/tslib.es6.mjs';
 						case 'xxscreeps:private-symbol': return 'xxscreeps/driver/private/symbol/unsafe.js';
 						case 'xxscreeps/driver/runtime/source-map.js': return 'xxscreeps/driver/sandbox/nodejs/source-map.js';
@@ -55,7 +54,7 @@ const makeLoader = function() {
 	return (realm: Realm) => (agent: CompilerAgent) =>
 		async (url: string): Promise<AbstractModule> => {
 			if (url === 'xxscreeps:pathfinder') {
-				return expect(await pf.module.instantiate(realm));
+				return expect(await pathfinderModule.instantiate(realm));
 			} else {
 				const cached = cache.get(url);
 				if (cached) {
@@ -101,7 +100,7 @@ export class ExperimentalSandbox implements Sandbox {
 		// Load & link game runtime modules
 		const agent = await Agent.create();
 		const realm = expect(await agent.createRealm());
-		const linker = makeLinker(resolver, makeCachedLoader(makeLoader(realm)))(agent);
+		const linker = bindLinker({ resolver, loader: makeCachedLoader(makeLoader(realm)) }, agent);
 		const module = await linker('xxscreeps/driver/sandbox/experimental/runtime.js', undefined) as Module;
 		await module.link(realm, linker);
 		await module.evaluate(realm);

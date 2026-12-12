@@ -22,9 +22,9 @@
   "dependencies": {
     "@babel/core": "~7.29.7",
     "@babel/types": "^7.29.7",
-    "@isolated-vm/experimental": "^0.0.16",
+    "@isolated-vm/experimental": "^0.0.17",
     "@jridgewell/trace-mapping": "^0.3.31",
-    "@loaderkit/resolve": "^1.0.6",
+    "@loaderkit/resolve": "^1.0.7",
     "@types/convert-source-map": "^2.0.3",
     "@xxscreeps/lodash3": "workspace:*",
     "@xxscreeps/pathfinder": "0.5.2",

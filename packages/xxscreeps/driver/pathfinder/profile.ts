@@ -3,15 +3,17 @@ import * as crypto from 'node:crypto';
 import * as fs from 'node:fs/promises';
 import * as util from 'node:util';
 import { Agent, Capability, expect, expectComplete } from '@isolated-vm/experimental';
-import { makeCachedLoader, makeLinker } from '@isolated-vm/experimental/utility/linker';
+import { bindLinker, makeCachedLoader, makeCompositeLinker, makeRealmLinker } from '@isolated-vm/experimental/utility/linker';
 import { resolve } from '@loaderkit/resolve/esm';
 import { defaultAsyncFileSystem } from '@loaderkit/resolve/fs';
+import ivm from 'isolated-vm';
 import { loadTerrain, search } from 'xxscreeps/driver/pathfinder/pathfinder.js';
 import { Fn } from 'xxscreeps/functional/fn.js';
 import { World } from 'xxscreeps/game/map.js';
 import { CostMatrix } from 'xxscreeps/game/pathfinder/index.js';
 import { RoomPosition } from 'xxscreeps/game/position.js';
 import { TERRAIN_MASK_WALL } from 'xxscreeps/game/terrain.js';
+import { getOrSet } from 'xxscreeps/utility/utility.js';
 
 const iterations = Number(process.argv.at(-1)) || 1;
 const log = process.argv.includes('--log');
@@ -127,104 +129,123 @@ const dispatch = (update: (result: unknown) => void) => {
 	});
 };
 
-if (process.argv.includes('--with-sandbox')) {
+// The checksum covers every result, in order
+const hash = crypto.createHash('sha256');
+const updateJson = (json: unknown) => {
+	const string = String(json);
+	hash.update(string);
+	if (log) {
+		console.log(util.inspect(JSON.parse(string), { depth: null, maxArrayLength: null }));
+	}
+};
+const report = (start: [ number, number ]) => {
+	const time = process.hrtime(start);
+	console.log(time[0] + time[1] / 1e9);
+	const checksum = hash.digest('hex').slice(0, 8);
+	if (iterations === 1 && checksum !== expectedResult) {
+		console.error('Incorrect results! ' + checksum);
+		process.exit(1);
+	}
+};
 
-	// Initialize a minimal sandbox for pathfinding
-	const pf = await import('@xxscreeps/pathfinder/iv');
-	await using agent = await Agent.create();
-	const realm = expect(await agent.createRealm());
-	const hash = crypto.createHash('sha256');
-	const hook = expect(await realm.createCapability(
-		{
-			update: Capability.void((result: unknown) => {
-				const string = String(result);
-				hash.update(string);
-				if (log) {
-					console.log(util.inspect(JSON.parse(string), { depth: null, maxArrayLength: null }));
+// Shared by the sandbox hosts: the entry module, its resolver, and source text for virtual modules.
+// `xxscreeps:hook` and `xxscreeps:pathfinder` are the host's `update` callback and native module.
+const entrySource = `
+	import { update } from 'xxscreeps:hook';
+	import { CostMatrix } from 'xxscreeps/game/pathfinder/index.js';
+	import { RoomPosition } from 'xxscreeps/game/position.js';
+	import { search } from 'xxscreeps/driver/pathfinder/pathfinder.js';
+	import { Fn } from 'xxscreeps/functional/fn.js';
+	const iterations = ${iterations};
+	const makePositions = ${String(makePositions)};
+	const dispatch = ${String(dispatch)};
+	dispatch(result => update(JSON.stringify(result)));
+`;
+const resolver = async (specifier: string, referrer?: string) => {
+	switch (specifier) {
+		case '#pf': return 'xxscreeps:pathfinder';
+		default: return async function() {
+			const alias = function() {
+				switch (specifier) {
+					case 'tslib': return 'tslib/tslib.es6.mjs';
+					case 'xxscreeps:private-symbol': return 'xxscreeps/driver/private/symbol/unsafe.js';
+					case 'xxscreeps/engine/schema/build/index.js': return 'xxscreeps/engine/schema/build/runtime.js';
+					default: return specifier;
 				}
-			}),
-		},
-		{ origin: 'xxscreeps:pathfinder' }));
-	const resolver = () => async (specifier: string, referrer?: string) => {
-		switch (specifier) {
-			case '#iv': return 'xxscreeps:pathfinder';
-			default: return async function() {
-				const alias = function() {
-					switch (specifier) {
-						case '@xxscreeps/pathfinder': return '@xxscreeps/pathfinder/iv';
-						case 'tslib': return 'tslib/tslib.es6.mjs';
-						case 'xxscreeps:hook': return 'xxscreeps:hook';
-						case 'xxscreeps:private-symbol': return 'xxscreeps/driver/private/symbol/unsafe.js';
-						case 'xxscreeps/engine/schema/build/index.js': return 'xxscreeps/engine/schema/build/runtime.js';
-						default: return specifier;
-					}
-				}();
-				const { url } = await resolve(defaultAsyncFileSystem, alias, new URL(referrer ?? import.meta.url));
-				return url.href;
 			}();
+			const { url } = await resolve(defaultAsyncFileSystem, alias, new URL(referrer ?? import.meta.url));
+			return url.href;
+		}();
+	}
+};
+const sourceText = async (url: string) => {
+	if (url.startsWith('xxscreeps:')) {
+		switch (url) {
+			case 'xxscreeps:mods/constants': return 'export {};';
+			case 'xxscreeps:packages': return 'export default [];';
+			default: throw new Error(`Unknown virtual module: ${url}`);
 		}
-	};
+	} else {
+		return fs.readFile(new URL(url), 'utf8');
+	}
+};
+
+if (process.argv.includes('--with-sandbox')) {
+	// `@isolated-vm/experimental` sandbox module
+	const { module: pathfinderModule } = await import('@xxscreeps/pathfinder/isolated-v8');
+	await using agent = await Agent.create();
+	const hook = new Capability({ update: Capability.void(updateJson) });
+	const realm = expect(await agent.createRealm({ capabilities: { 'xxscreeps:hook': hook } }));
 	const loader = () => async (url: string): Promise<AbstractModule> => {
 		switch (url) {
-			case 'xxscreeps:hook': return hook;
-			case 'xxscreeps:pathfinder': return expect(await pf.module.instantiate(realm));
-			default: {
-				const sourceText = await async function() {
-					if (url.startsWith('xxscreeps:')) {
-						switch (url) {
-							case 'xxscreeps:mods/constants': return 'export {};';
-							case 'xxscreeps:packages': return 'export default [];';
-							default: throw new Error(`Unknown virtual module: ${url}`);
-						}
-					} else {
-						return fs.readFile(new URL(url), 'utf8');
-					}
-				}();
-				const module = agent.compileModule(sourceText, { origin: { name: url } });
-				return expectComplete(await module);
-			}
+			case 'xxscreeps:pathfinder': return expect(await pathfinderModule.instantiate(realm));
+			default: return expectComplete(await agent.compileModule(await sourceText(url), { origin: { name: url } }));
 		}
 	};
-	const module = expectComplete(await agent.compileModule(`
-		import { update } from 'xxscreeps:hook';
-		import { CostMatrix } from 'xxscreeps/game/pathfinder/index.js';
-		import { RoomPosition } from 'xxscreeps/game/position.js';
-		import { search } from 'xxscreeps/driver/pathfinder/pathfinder.js';
-		import { Fn } from 'xxscreeps/functional/fn.js';
-		const iterations = ${iterations};
-		const makePositions = ${String(makePositions)};
-		const dispatch = ${String(dispatch)};
-		dispatch(result => update(JSON.stringify(result)));
-	`));
+	const linker = makeCompositeLinker(makeRealmLinker(realm), { resolver, loader: makeCachedLoader(loader) });
+	const module = expectComplete(await agent.compileModule(entrySource));
 	const global = await realm.acquireGlobalObject();
 	await global.set('matrices', matrices);
-	await module.link(realm, makeLinker(resolver, makeCachedLoader(loader))(agent));
+	await module.link(realm, bindLinker(linker, agent));
 	const start = process.hrtime();
 	expectComplete(await module.evaluate(realm));
-	const time = process.hrtime(start);
-	console.log(time[0] + time[1] / 1e9);
-	const checksum = hash.digest('hex').slice(0, 8);
-	if (iterations === 1 && checksum !== expectedResult) {
-		console.error('Incorrect results! ' + checksum);
-		process.exit(1);
-	}
+	report(start);
+
+} else if (process.argv.includes('--with-isolated-vm')) {
+	// Legacy `isolated-vm` module. The host callback and native module are globals which the virtual
+	// modules re-export.
+	const { module: pathfinderModule } = await import('@xxscreeps/pathfinder/legacy-vm');
+	const isolate = new ivm.Isolate();
+	const context = await isolate.createContext();
+	const instance = await pathfinderModule.create(context);
+	await Promise.all([
+		context.global.set('@xxscreeps/pathfinder', instance.derefInto()),
+		context.global.set('matrices', new ivm.ExternalCopy(matrices).copyInto()),
+		context.global.set('update', new ivm.Callback(updateJson)),
+	]);
+	const modules = new Map<string, Promise<ivm.Module>>();
+	const urls = new Map<ivm.Module, string>();
+	const load = (url: string) => getOrSet(modules, url, async () => {
+		const source = await function() {
+			switch (url) {
+				case 'xxscreeps:hook': return 'export const update = globalThis.update;';
+				case 'xxscreeps:pathfinder': return "export const { loadTerrain, path, search, version } = globalThis['@xxscreeps/pathfinder'];";
+				default: return sourceText(url);
+			}
+		}();
+		const module = await isolate.compileModule(source, { filename: url });
+		urls.set(module, url);
+		return module;
+	});
+	const module = await isolate.compileModule(entrySource);
+	await module.instantiate(context, async (specifier, referrer) => load(await resolver(specifier, urls.get(referrer))));
+	const start = process.hrtime();
+	await module.evaluate();
+	report(start);
 
 } else {
-	// Local pathfinder module
-	const hash = crypto.createHash('sha256');
-	const update = (result: unknown) => {
-		hash.update(JSON.stringify(result));
-		if (log) {
-			console.log(util.inspect(result, { depth: null, maxArrayLength: null }));
-		}
-	};
+	// nodejs module
 	const start = process.hrtime();
-	dispatch(update);
-	const time = process.hrtime(start);
-	const checksum = hash.digest('hex').slice(0, 8);
-	console.log(time[0] + time[1] / 1e9);
-	if (iterations === 1 && checksum !== expectedResult) {
-		console.error('Incorrect results! ' + checksum);
-		process.exit(1);
-	}
+	dispatch(result => updateJson(JSON.stringify(result)));
+	report(start);
 }

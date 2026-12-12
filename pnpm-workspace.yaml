@@ -24,6 +24,7 @@ minimumReleaseAgeExclude:
   - '@xxscreeps/pathfinder-win32-x64'
   - '@xxscreeps/pathfinder'
   - 'ivm-inspect@6.0.0'
+  - '@loaderkit/resolve@1.0.7'
 
 patchedDependencies:
   lodash-es: patches/lodash-es.patch

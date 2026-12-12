@@ -204,15 +204,12 @@ jobs:
               # TODO: remove workaround for windows nodejs 26.14.0
               pnpm exec xxscreeps initialize --preset=steam
               cp screeps/shard0/terrain .
-              # classic v8 + isolated-vm module
+              # nodejs module
               node --import xxscreeps/loader ../xxscreeps/dist/driver/pathfinder/profile.js
-              # TODO: (segfault on alpine & windows)
-              if [ "${{ matrix.host.container }}" != "alpine:edge" ] && [ "${{ matrix.host.os }}" != "windows" ]; then
-                # auto_js napi module
-                node --import xxscreeps/loader ../xxscreeps/dist/driver/pathfinder/profile.js --sandbox experimental
-                # '@isolated-vm/experimental' sandbox module
-                node --import xxscreeps/loader ../xxscreeps/dist/driver/pathfinder/profile.js --sandbox experimental --with-sandbox
-              fi
+              # '@isolated-vm/experimental' sandbox module
+              node --import xxscreeps/loader ../xxscreeps/dist/driver/pathfinder/profile.js --with-sandbox
+              # legacy isolated-vm module
+              node --import xxscreeps/loader ../xxscreeps/dist/driver/pathfinder/profile.js --with-isolated-vm
               "$LLVM_PROFDATA" merge -output="$PGO_OUT/default.profdata" "$PGO_OUT"/*.profraw
             else
               # The build failed. It could be an issue with PGO, or with the build itself.

@@ -83,27 +83,24 @@ importers:
   packages/pathfinder:
     dependencies:
       '@isolated-vm/experimental':
-        specifier: ^0.0.16
-        version: 0.0.16
+        specifier: ^0.0.17
+        version: 0.0.17
     devDependencies:
       '@auto_js/js':
-        specifier: ^0.0.15
-        version: 0.0.15
+        specifier: ^0.0.16
+        version: 0.0.16
       '@auto_js/napi':
-        specifier: ^0.0.15
-        version: 0.0.15
+        specifier: ^0.0.16
+        version: 0.0.16
       '@auto_js/v8':
-        specifier: ^0.0.15
-        version: 0.0.15
+        specifier: ^0.0.16
+        version: 0.0.16
       '@types/node':
         specifier: ~26.6.4
         version: 26.6.4
       isolated-vm:
         specifier: 7.0.1
         version: 7.0.1
-      nan:
-        specifier: 2.29.0
-        version: 2.29.0
 
   packages/redis:
     dependencies:
@@ -130,14 +127,14 @@ importers:
         specifier: ^7.29.7
         version: 7.29.7
       '@isolated-vm/experimental':
-        specifier: ^0.0.16
-        version: 0.0.16
+        specifier: ^0.0.17
+        version: 0.0.17
       '@jridgewell/trace-mapping':
         specifier: ^0.3.31
         version: 0.3.31
       '@loaderkit/resolve':
-        specifier: ^1.0.6
-        version: 1.0.6
+        specifier: ^1.0.7
+        version: 1.0.7
       '@types/convert-source-map':
         specifier: ^2.0.3
         version: 2.0.3
@@ -146,7 +143,7 @@ importers:
         version: link:../lodash3
       '@xxscreeps/pathfinder':
         specifier: 0.5.2
-        version: 0.5.2(@isolated-vm/experimental@0.0.16)
+        version: 0.5.2(@isolated-vm/experimental@0.0.17)
       acorn:
         specifier: 8.9.0
         version: 8.9.0
@@ -295,24 +292,24 @@ importers:
 
 packages:
 
-  '@auto_js/js@0.0.15':
-    resolution: {integrity: sha512-zH+XlUN3VcMptOMHXfR2jV+dpQy9BPLFZli3mHPVemElgRYz5yAxr4Iu5HkGrJ1GNpCKeVRTSsbo8c8/wxAFaA==}
+  '@auto_js/js@0.0.16':
+    resolution: {integrity: sha512-SKZzv71U3btj5P8O3gws83KFIokAvAf04kQliJkdjv14a/BUMNomthhIU/NJ57nf/SMPA5lCygZ5H2S3VPI48g==}
     hasBin: true
 
-  '@auto_js/napi@0.0.15':
-    resolution: {integrity: sha512-/8IVs/43RbV6Ra4MdzbYwJTQc9WHWE5SCneN++iH7L9JilOUuFd2tv9yLFjsnbg0C03/TooDm1bSd9ljneT0fw==}
+  '@auto_js/napi@0.0.16':
+    resolution: {integrity: sha512-LdP7UnNZl490UMLpWQaqyKsujsUkOTme+GZfQn91FF2k9Y0V1jeMHFBdFqDmltI5wTUoSJvpd9XyC0FFlgceWQ==}
 
-  '@auto_js/napi_exports@0.0.14':
-    resolution: {integrity: sha512-SF1Zqg2ZPLHZ4EXiFUFpbHNjVtAnvDeFYIGu+QcjOq1an6xe0zFcZjFSVYeU/E3LPEVsAGkkbSEgy4e6IzcZ+Q==}
+  '@auto_js/napi_exports@0.0.15':
+    resolution: {integrity: sha512-9u6LSl8AiyPIFkkz7bhp+b3TNAa7iO63Q8UCOQGkP4fVk+S0OnXhpiBT+muY0hWoajtK+N5bTZeXoi4TyrZmTQ==}
 
-  '@auto_js/utility@0.0.14':
-    resolution: {integrity: sha512-tWX21rK+B/uLdc3pplwmxlfocAsURw7XFA1O49QI9Fi/KQq4sTUr62Ro49ugRdygsyxjfZaveVO0sgThC86VSg==}
+  '@auto_js/utility@0.0.15':
+    resolution: {integrity: sha512-bk0fe/YLlYtHYy0Og7Cmz+na0aZrZ9WXQexUQVn70UCioFfvMjRN5qwfD/ra787jcvWG6WvSnGf5mNJSY29p1w==}
 
-  '@auto_js/v8@0.0.15':
-    resolution: {integrity: sha512-Bkk8clfJMHY8HEgzpI+rRNevB8ga0yv7SG8y9d4ZQfq8sDG25BbNIev0HQoOBMtGkVIm/qIYK57Rzxno/y1W+g==}
+  '@auto_js/v8@0.0.16':
+    resolution: {integrity: sha512-jFg+F965UAf3fP7KJaTWmvYV9TjrNPhwSeHrJAE1VBDbM+T8QSCEgBXKOypH0tO8I2xPzPNg/e3SFFrC0R9dAg==}
 
-  '@auto_js/v8_exports@0.0.12':
-    resolution: {integrity: sha512-Uea7hs5qgWZU4MSxfQ+LVUXR8PLx/Gfp5RXdrKCrc5qWpR0dGmBX8GkcnKMiKJ6psE4fDvO53YHGzGDZGeaYCA==}
+  '@auto_js/v8_exports@0.0.13':
+    resolution: {integrity: sha512-CBoK4Jq3LvAqHTc0DySZxsQePEBWINyVAIb2Fm+XeAMdFpLQJSDdJgVNdOtG+n+DJFJjQ/uPVArOw6gJkzq9vA==}
 
   '@babel/code-frame@7.29.7':
     resolution: {integrity: sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw==}
@@ -389,9 +386,6 @@ packages:
   '@babel/types@7.29.7':
     resolution: {integrity: sha512-4zBIxpPzowiZpusoFkyGVwakdRJUyuH5PxQ/PrqghfdFWWasvnCdPfQXHrenDai+gyLARulZjZowCOj6fjT4pA==}
     engines: {node: '>=6.9.0'}
-
-  '@braidai/lang@1.1.2':
-    resolution: {integrity: sha512-qBcknbBufNHlui137Hft8xauQMTZDKdophmLFv05r2eNmdIv/MlPuP4TdUknHG68UdWLgVZwgxVe735HzJNIwA==}
 
   '@changesets/apply-release-plan@7.1.1':
     resolution: {integrity: sha512-9qPCm/rLx/xoOFXIHGB229+4GOL76S4MC+7tyOuTsR6+1jYlfFDQORdvwR5hDA6y4FL2BPt3qpbcQIS+dW85LA==}
@@ -518,42 +512,42 @@ packages:
       '@types/node':
         optional: true
 
-  '@isolated-vm/experimental-darwin-arm64@0.0.16':
-    resolution: {integrity: sha512-SphAatY2ps2kzLanXhHfApbb4hVG/35+JGMbNyKZshGTxvBRqSY5EI2MfXc5vMnU+3f2zblPpZXrV/QtPIg2Vg==}
+  '@isolated-vm/experimental-darwin-arm64@0.0.17':
+    resolution: {integrity: sha512-61i+4XG6GXabciP/YflI7y492Bg0/l3k0HIBMFZ3wZUVHQkg18nITFz31gOTisD44vNA6NwYych9mWwpKBN8rA==}
     cpu: [arm64]
     os: [darwin]
 
-  '@isolated-vm/experimental-linux-arm64-gnu@0.0.16':
-    resolution: {integrity: sha512-PmNsuYLf8m4RFb6Bn0KJLhLeHDiWEAhVu1SzzXFOzhPF1rPtzKz6sV1FzulqhYAxWSxZyJgYxPSalhlKgr92GA==}
+  '@isolated-vm/experimental-linux-arm64-gnu@0.0.17':
+    resolution: {integrity: sha512-DDLEzTJ7YDvElnXsbxgk7+peSf4NCGnoZXq50iiHOF0Zt/7ZFRFkc6h+gWViAaYzj5FjFS90ESI+ApwLmbElqw==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@isolated-vm/experimental-linux-arm64-musl@0.0.16':
-    resolution: {integrity: sha512-SsZAUuSKnxI2+qlTfSJ7szLDUhCSe0rJN/vDjTSvYyS7U7RbLVNDMYHThcP9XwgHHM/sL3UH8lgaI0xbe49XDw==}
+  '@isolated-vm/experimental-linux-arm64-musl@0.0.17':
+    resolution: {integrity: sha512-hd8aN8MDcKke4UgZglSTkPV26OzrVC6vhwHs7+CX/Ksql0l9EGnYojSq1yykMDPe0MOGWSKuxnii2jBPb33V5A==}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@isolated-vm/experimental-linux-x64-gnu@0.0.16':
-    resolution: {integrity: sha512-svCIfhXDmgar6NmmQJsUi1RsXNRn6+YeC9DJKX031lr/mljAVJZlp4Np6t2GNDmpmydHHS0XTM3s4fI01l5RVw==}
+  '@isolated-vm/experimental-linux-x64-gnu@0.0.17':
+    resolution: {integrity: sha512-Hp7d1oQFKUfLYKq2YYkjsPtB3ELWosbK5qzWhKyB63/eaCEk+DmP5huX9WsdJAEX7AeSGUl24Ql11oKAtbgKcw==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@isolated-vm/experimental-linux-x64-musl@0.0.16':
-    resolution: {integrity: sha512-5HkI6IdIpDDfeQs96M093SkpyFbZNeJ3O5gaqIGTTt2yHangAiPUsGSDuHxyOY2Ma6oVthK5KsyPhfuB9Iv4ug==}
+  '@isolated-vm/experimental-linux-x64-musl@0.0.17':
+    resolution: {integrity: sha512-Ds2iL7GtcFGT8HcFf6a+yFx1RJrLmDuUs1gOX3saQXA7pDOXoI76hIjLniDc/N/vAz/AYoDP5mrDkd668buIgA==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@isolated-vm/experimental-win32-x64@0.0.16':
-    resolution: {integrity: sha512-zUzLWGuHKHqBmT6lxjzlGh8RSqcIbP/t54p1FCoMxwJWwdIfz2czMN9CppEwBWiKULvn1RlBdnzJYEf43b7Icw==}
+  '@isolated-vm/experimental-win32-x64@0.0.17':
+    resolution: {integrity: sha512-z+hFOuWsdKJOmXke3Z3VPckW9PGupkAnzVxYMxIXqU+tqPKzlakSStIhFzPmQDB/z93Sh37R5BPgjrvVjaHVMg==}
     cpu: [x64]
     os: [win32]
 
-  '@isolated-vm/experimental@0.0.16':
-    resolution: {integrity: sha512-Wb36MLsqnfFJcra2NsS+cB3CW3UkjbUqpQmas1LCY5gXTubp5Zfx+Subaqv/Ypo0z/qX7qbcunwybkkFMnsayw==}
+  '@isolated-vm/experimental@0.0.17':
+    resolution: {integrity: sha512-snkMkHCikNhCcI3Mw933Gnj8efhRPQysssYDRDRMzVnfbvLb7DoxDYkHRZju8e+c26D+h9kGWcq+MROhi57ZlQ==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -574,8 +568,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@loaderkit/resolve@1.0.6':
-    resolution: {integrity: sha512-G8FdIoF5CypfwmD9rl8BXod5HDn8JqB0CCNBXDTaRZ+yRYhARrrSToX1zg1zy9jX3zLqigsELwhT4gNtkdQAUg==}
+  '@loaderkit/resolve@1.0.7':
+    resolution: {integrity: sha512-+aKYfir2rtx8dJgKEDJvaMKFcLvPhV5Ph0LdRg0GntUvHpa28syhpEKQ4b3ds9JnuuhsiICDnpFfz7uLMrhaiw==}
 
   '@manypkg/find-root@1.1.0':
     resolution: {integrity: sha512-mki5uBvhHzO8kYYix/WRy2WX8S3B5wdVSc9D6KcU5lQNglP2yt58/VfLuAK49glRXChosY8ap2oJ1qgma3GUVA==}
@@ -1598,6 +1592,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   globals@14.0.0:
     resolution: {integrity: sha512-oahGvuMGQlPw/ivIYBjVSrWAfWLBeku5tpPE2fOPLi+WHffIWbuh2tCjhyQhTBPMf5E9jDEH4FOmTYgYwbKwtQ==}
@@ -2712,26 +2707,26 @@ packages:
 
 snapshots:
 
-  '@auto_js/js@0.0.15':
+  '@auto_js/js@0.0.16':
     dependencies:
-      '@auto_js/utility': 0.0.14
+      '@auto_js/utility': 0.0.15
 
-  '@auto_js/napi@0.0.15':
+  '@auto_js/napi@0.0.16':
     dependencies:
-      '@auto_js/js': 0.0.15
-      '@auto_js/napi_exports': 0.0.14
-      '@auto_js/v8_exports': 0.0.12
+      '@auto_js/js': 0.0.16
+      '@auto_js/napi_exports': 0.0.15
+      '@auto_js/v8_exports': 0.0.13
 
-  '@auto_js/napi_exports@0.0.14': {}
+  '@auto_js/napi_exports@0.0.15': {}
 
-  '@auto_js/utility@0.0.14': {}
+  '@auto_js/utility@0.0.15': {}
 
-  '@auto_js/v8@0.0.15':
+  '@auto_js/v8@0.0.16':
     dependencies:
-      '@auto_js/js': 0.0.15
-      '@auto_js/v8_exports': 0.0.12
+      '@auto_js/js': 0.0.16
+      '@auto_js/v8_exports': 0.0.13
 
-  '@auto_js/v8_exports@0.0.12': {}
+  '@auto_js/v8_exports@0.0.13': {}
 
   '@babel/code-frame@7.29.7':
     dependencies:
@@ -2838,8 +2833,6 @@ snapshots:
     dependencies:
       '@babel/helper-string-parser': 7.29.7
       '@babel/helper-validator-identifier': 7.29.7
-
-  '@braidai/lang@1.1.2': {}
 
   '@changesets/apply-release-plan@7.1.1':
     dependencies:
@@ -3055,32 +3048,34 @@ snapshots:
     optionalDependencies:
       '@types/node': 26.6.4
 
-  '@isolated-vm/experimental-darwin-arm64@0.0.16':
+  '@isolated-vm/experimental-darwin-arm64@0.0.17':
     optional: true
 
-  '@isolated-vm/experimental-linux-arm64-gnu@0.0.16':
+  '@isolated-vm/experimental-linux-arm64-gnu@0.0.17':
     optional: true
 
-  '@isolated-vm/experimental-linux-arm64-musl@0.0.16':
+  '@isolated-vm/experimental-linux-arm64-musl@0.0.17':
     optional: true
 
-  '@isolated-vm/experimental-linux-x64-gnu@0.0.16':
+  '@isolated-vm/experimental-linux-x64-gnu@0.0.17':
     optional: true
 
-  '@isolated-vm/experimental-linux-x64-musl@0.0.16':
+  '@isolated-vm/experimental-linux-x64-musl@0.0.17':
     optional: true
 
-  '@isolated-vm/experimental-win32-x64@0.0.16':
+  '@isolated-vm/experimental-win32-x64@0.0.17':
     optional: true
 
-  '@isolated-vm/experimental@0.0.16':
+  '@isolated-vm/experimental@0.0.17':
+    dependencies:
+      '@loaderkit/resolve': 1.0.7
     optionalDependencies:
-      '@isolated-vm/experimental-darwin-arm64': 0.0.16
-      '@isolated-vm/experimental-linux-arm64-gnu': 0.0.16
-      '@isolated-vm/experimental-linux-arm64-musl': 0.0.16
-      '@isolated-vm/experimental-linux-x64-gnu': 0.0.16
-      '@isolated-vm/experimental-linux-x64-musl': 0.0.16
-      '@isolated-vm/experimental-win32-x64': 0.0.16
+      '@isolated-vm/experimental-darwin-arm64': 0.0.17
+      '@isolated-vm/experimental-linux-arm64-gnu': 0.0.17
+      '@isolated-vm/experimental-linux-arm64-musl': 0.0.17
+      '@isolated-vm/experimental-linux-x64-gnu': 0.0.17
+      '@isolated-vm/experimental-linux-x64-musl': 0.0.17
+      '@isolated-vm/experimental-win32-x64': 0.0.17
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
@@ -3106,9 +3101,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
 
-  '@loaderkit/resolve@1.0.6':
-    dependencies:
-      '@braidai/lang': 1.1.2
+  '@loaderkit/resolve@1.0.7': {}
 
   '@manypkg/find-root@1.1.0':
     dependencies:
@@ -3543,9 +3536,9 @@ snapshots:
   '@xxscreeps/pathfinder-win32-x64@0.5.2':
     optional: true
 
-  '@xxscreeps/pathfinder@0.5.2(@isolated-vm/experimental@0.0.16)':
+  '@xxscreeps/pathfinder@0.5.2(@isolated-vm/experimental@0.0.17)':
     dependencies:
-      '@isolated-vm/experimental': 0.0.16
+      '@isolated-vm/experimental': 0.0.17
     optionalDependencies:
       '@xxscreeps/pathfinder-darwin-arm64': 0.5.2
       '@xxscreeps/pathfinder-linux-arm64-gnu': 0.5.2

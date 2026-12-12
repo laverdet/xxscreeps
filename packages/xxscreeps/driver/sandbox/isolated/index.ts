@@ -1,6 +1,7 @@
 import type { Sandbox, TickCompletion } from 'xxscreeps/driver/sandbox/index.js';
 import type { InitializationPayload, TickPayload } from 'xxscreeps/engine/runner/index.js';
 import type { UnknownObject } from 'xxscreeps/utility/types.js';
+import { module as pathfinderModule } from '@xxscreeps/pathfinder/legacy-vm';
 import ivm from 'isolated-vm';
 import * as ivmInspect from 'ivm-inspect';
 import Webpack from 'webpack';
@@ -10,7 +11,6 @@ import { makeModSourceText } from 'xxscreeps/config/loader.js';
 import { mods } from 'xxscreeps/config/mods.js';
 import { hooks } from 'xxscreeps/driver/index.js';
 import Privates from 'xxscreeps/driver/private/plugin.js';
-import { pathFinderBinaryPath } from 'xxscreeps/driver/sandbox/index.js';
 import { compile } from 'xxscreeps/driver/webpack.js';
 import { makePackagesModule } from 'xxscreeps/engine/schema/build/index.js';
 import { runOnce } from 'xxscreeps/utility/memoize.js';
@@ -18,8 +18,6 @@ import { runOnce } from 'xxscreeps/utility/memoize.js';
 type Runtime = typeof import('xxscreeps/driver/sandbox/isolated/runtime.js');
 
 const useInspector = [ ...hooks.map('isolateInspector') ].some(use => use);
-
-const getPathFinderModule = runOnce(() => new ivm.NativeModule(pathFinderBinaryPath));
 
 const getRuntimeSource = runOnce(async () => {
 	const runtime = import.meta.resolve('xxscreeps/driver/sandbox/isolated/runtime.js');
@@ -78,7 +76,6 @@ export class IsolatedSandbox implements Sandbox {
 		const context = await isolate.createContext({ inspector: useInspector });
 
 		// Set up required globals
-		const pf = getPathFinderModule();
 		const [ script ] = await Promise.all([
 			async function() {
 				const { source, map } = await getRuntimeSource();
@@ -86,7 +83,7 @@ export class IsolatedSandbox implements Sandbox {
 				return isolate.compileScript(source, { filename: 'runtime.js' });
 			}(),
 			async function() {
-				const instance = await pf.create(context);
+				const instance = await pathfinderModule.create(context);
 				await context.global.set('@xxscreeps/pathfinder', instance.derefInto());
 			}(),
 			async function() {

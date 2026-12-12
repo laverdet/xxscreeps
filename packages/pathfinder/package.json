@@ -4,16 +4,13 @@
   "version": "0.5.2",
   "exports": {
     ".": "./dist/pf.js",
-    "./iv": "./dist/iv.js"
+    "./isolated-v8": "./module/isolated-v8.js",
+    "./legacy-vm": "./module/legacy-vm.js"
   },
   "imports": {
     "#pf": {
       "import": "./module/pf.js",
       "types": "./module/pf.d.ts"
-    },
-    "#iv": {
-      "import": "./module/iv.js",
-      "types": "./module/iv.d.ts"
     }
   },
   "auto_js": {
@@ -31,15 +28,23 @@
     "prepublishOnly": "auto_js prepublish"
   },
   "peerDependencies": {
-    "@isolated-vm/experimental": "^0.0.16"
+    "@isolated-vm/experimental": "^0.0.17",
+    "isolated-vm": "^7.0.1"
+  },
+  "peerDependenciesMeta": {
+    "@isolated-vm/experimental": {
+      "optional": true
+    },
+    "isolated-vm": {
+      "optional": true
+    }
   },
   "devDependencies": {
-    "@auto_js/js": "^0.0.15",
-    "@auto_js/napi": "^0.0.15",
-    "@auto_js/v8": "^0.0.15",
+    "@auto_js/js": "^0.0.16",
+    "@auto_js/napi": "^0.0.16",
+    "@auto_js/v8": "^0.0.16",
     "@types/node": "~26.6.4",
-    "isolated-vm": "7.0.1",
-    "nan": "2.29.0"
+    "isolated-vm": "7.0.1"
   },
   "homepage": "https://github.com/laverdet/xxscreeps/blob/main/packages/pathfinder/README.md",
   "repository": {

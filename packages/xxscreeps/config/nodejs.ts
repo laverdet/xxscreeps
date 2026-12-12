@@ -6,13 +6,11 @@ import { isProvide, makeModSourceText } from './loader.js';
 /** @internal */
 export interface LoaderConfig {
 	mods: readonly ResolvedMod[];
-	pathfinder: string;
 	privateSymbolImplementation?: string;
 	privateTransformBase?: string;
 }
 
 let mods: readonly ResolvedMod[];
-let pathfinder: string;
 let privateSymbolImplementation: string;
 let privateTransformBase: string | undefined;
 
@@ -21,7 +19,6 @@ export let initialize: InitializeHook<LoaderConfig> = data => {
 	initialize = () => { throw new Error('Loader already initialized'); };
 	({
 		mods,
-		pathfinder,
 		privateSymbolImplementation = 'xxscreeps/driver/private/symbol/unsafe.js',
 		privateTransformBase,
 	} = data);
@@ -30,7 +27,6 @@ export let initialize: InitializeHook<LoaderConfig> = data => {
 /** @internal */
 export const resolve: ResolveHook = (specifier, context, nextResolve) => {
 	switch (specifier) {
-		case '@xxscreeps/pathfinder': return nextResolve(pathfinder, context);
 		case 'xxscreeps:private-symbol': return nextResolve(privateSymbolImplementation, context);
 		default:
 			if (specifier.startsWith('xxscreeps:')) {

@@ -2,7 +2,6 @@ import type { InspectorSession } from 'isolated-vm';
 import type { InitializationPayload, TickPayload, TickResult } from 'xxscreeps/engine/runner/index.js';
 import { config } from 'xxscreeps/config/index.js';
 import { hooks } from 'xxscreeps/driver/index.js';
-import { path } from 'xxscreeps/driver/pathfinder/pathfinder.js';
 
 const didMakeSandbox = hooks.makeIterated('sandboxCreated');
 
@@ -66,5 +65,3 @@ export async function createSandbox(userId: string, payload: InitializationPaylo
 	didMakeSandbox(sandbox, userId);
 	return sandbox;
 }
-
-export const pathFinderBinaryPath = path;
