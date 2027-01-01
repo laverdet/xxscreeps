@@ -5,6 +5,7 @@ settings:
   excludeLinksFromLockfile: false
 
 patchedDependencies:
+  '@auto_js/v8@0.0.17': ea9d3a48c14d656be3b19760a089641b72da43d4b8d815d002253732c0cc9c91
   lodash-es: 338fe3adff79ba4474af007241bc736fe9822c4fb9f5afe806ccddc569812066
 
 importers:
@@ -83,18 +84,18 @@ importers:
   packages/pathfinder:
     dependencies:
       '@isolated-vm/experimental':
-        specifier: ^0.0.17
-        version: 0.0.17
+        specifier: ^0.0.18
+        version: 0.0.18
     devDependencies:
       '@auto_js/js':
-        specifier: ^0.0.16
-        version: 0.0.16
+        specifier: ^0.0.17
+        version: 0.0.17
       '@auto_js/napi':
-        specifier: ^0.0.16
-        version: 0.0.16
+        specifier: ^0.0.17
+        version: 0.0.17
       '@auto_js/v8':
-        specifier: ^0.0.16
-        version: 0.0.16
+        specifier: ^0.0.17
+        version: 0.0.17(patch_hash=ea9d3a48c14d656be3b19760a089641b72da43d4b8d815d002253732c0cc9c91)
       '@types/node':
         specifier: ~26.6.4
         version: 26.6.4
@@ -127,8 +128,8 @@ importers:
         specifier: ^7.29.7
         version: 7.29.7
       '@isolated-vm/experimental':
-        specifier: ^0.0.17
-        version: 0.0.17
+        specifier: ^0.0.18
+        version: 0.0.18
       '@jridgewell/trace-mapping':
         specifier: ^0.3.31
         version: 0.3.31
@@ -143,7 +144,7 @@ importers:
         version: link:../lodash3
       '@xxscreeps/pathfinder':
         specifier: 0.6.0
-        version: 0.6.0(@isolated-vm/experimental@0.0.17)(isolated-vm@7.0.1)
+        version: 0.6.0(@isolated-vm/experimental@0.0.18)(isolated-vm@7.0.1)
       acorn:
         specifier: 8.9.0
         version: 8.9.0
@@ -292,24 +293,24 @@ importers:
 
 packages:
 
-  '@auto_js/js@0.0.16':
-    resolution: {integrity: sha512-SKZzv71U3btj5P8O3gws83KFIokAvAf04kQliJkdjv14a/BUMNomthhIU/NJ57nf/SMPA5lCygZ5H2S3VPI48g==}
+  '@auto_js/js@0.0.17':
+    resolution: {integrity: sha512-Mg2c26Ufmehc7hZitLyWc/XobJFj2iGF9qGNfiMTScQoa1Ax1SyMOoaS+x6ShZ+cOI06x8eM9Xx8+sWAirnnTQ==}
     hasBin: true
 
-  '@auto_js/napi@0.0.16':
-    resolution: {integrity: sha512-LdP7UnNZl490UMLpWQaqyKsujsUkOTme+GZfQn91FF2k9Y0V1jeMHFBdFqDmltI5wTUoSJvpd9XyC0FFlgceWQ==}
+  '@auto_js/napi@0.0.17':
+    resolution: {integrity: sha512-RN6uqnIm9MT/D2GFXxmzjYPPahs9Jp4qfJWiHxmmBZRLJbbu07FgNDWAu84xi6CQxuM2t8U7lODpvxHOrCfufw==}
 
   '@auto_js/napi_exports@0.0.15':
     resolution: {integrity: sha512-9u6LSl8AiyPIFkkz7bhp+b3TNAa7iO63Q8UCOQGkP4fVk+S0OnXhpiBT+muY0hWoajtK+N5bTZeXoi4TyrZmTQ==}
 
-  '@auto_js/utility@0.0.15':
-    resolution: {integrity: sha512-bk0fe/YLlYtHYy0Og7Cmz+na0aZrZ9WXQexUQVn70UCioFfvMjRN5qwfD/ra787jcvWG6WvSnGf5mNJSY29p1w==}
+  '@auto_js/utility@0.0.16':
+    resolution: {integrity: sha512-ttwSPIgDZIqm8hoI84QUCr0slxzd8QCJz00KQVLTrtLCyxGmh9JTfJmB8RcltpbsXCpEKOKyvgV1WxidZG0O/g==}
 
-  '@auto_js/v8@0.0.16':
-    resolution: {integrity: sha512-jFg+F965UAf3fP7KJaTWmvYV9TjrNPhwSeHrJAE1VBDbM+T8QSCEgBXKOypH0tO8I2xPzPNg/e3SFFrC0R9dAg==}
+  '@auto_js/v8@0.0.17':
+    resolution: {integrity: sha512-RjaTMvov4Zy7KgpLJJ8ZhpEbOxihgp0A1C1dpwSvgy6xPpyug+iAW3dh/YX5oNfxUymutAFD9i5P/AAxW/WhOA==}
 
-  '@auto_js/v8_exports@0.0.13':
-    resolution: {integrity: sha512-CBoK4Jq3LvAqHTc0DySZxsQePEBWINyVAIb2Fm+XeAMdFpLQJSDdJgVNdOtG+n+DJFJjQ/uPVArOw6gJkzq9vA==}
+  '@auto_js/v8_exports@0.0.14':
+    resolution: {integrity: sha512-/AVOhKMeqsO6PZnb0N8hH6g2u2dE1E34P5QMPnZApoYB0CCB6TlG7LL5AT0olk8Bs7IUXKtt79+GayEZYSfAKQ==}
 
   '@babel/code-frame@7.29.7':
     resolution: {integrity: sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw==}
@@ -512,42 +513,55 @@ packages:
       '@types/node':
         optional: true
 
-  '@isolated-vm/experimental-darwin-arm64@0.0.17':
-    resolution: {integrity: sha512-61i+4XG6GXabciP/YflI7y492Bg0/l3k0HIBMFZ3wZUVHQkg18nITFz31gOTisD44vNA6NwYych9mWwpKBN8rA==}
+  '@isolated-vm/experimental-darwin-arm64@0.0.18':
+    resolution: {integrity: sha512-FvBQUt8ojte+kxp2qH8NaHgD3quNBY8iot3FjZd35g5LYXTl88KsHuU6onLBzUrpIKm+rZi6lrunHNuCCVpK2g==}
+    engines: {node: '>=24.16.0 <25 || >=26.1.0'}
     cpu: [arm64]
     os: [darwin]
 
-  '@isolated-vm/experimental-linux-arm64-gnu@0.0.17':
-    resolution: {integrity: sha512-DDLEzTJ7YDvElnXsbxgk7+peSf4NCGnoZXq50iiHOF0Zt/7ZFRFkc6h+gWViAaYzj5FjFS90ESI+ApwLmbElqw==}
+  '@isolated-vm/experimental-darwin-x64@0.0.18':
+    resolution: {integrity: sha512-PPWcvY+ydZ5Ebbf69v+eXPAdMpDQWde+bgyxWmCdWSWGf6IAF+Z3AjCDnRSeNfOpNrkLKlNH5dizvUcxNCSPxg==}
+    engines: {node: '>=24.16.0 <25 || >=26.1.0'}
+    cpu: [x64]
+    os: [darwin]
+
+  '@isolated-vm/experimental-linux-arm64-gnu@0.0.18':
+    resolution: {integrity: sha512-InW37D4ytD+b3tlqfaOEzuPMXvcAuXCeW2wbF0bAIlfAzDmwf+8Cbd9//BNDwsJIwaApMbbIccvL0fP2wKK37Q==}
+    engines: {node: '>=24.16.0 <25 || >=26.1.0'}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@isolated-vm/experimental-linux-arm64-musl@0.0.17':
-    resolution: {integrity: sha512-hd8aN8MDcKke4UgZglSTkPV26OzrVC6vhwHs7+CX/Ksql0l9EGnYojSq1yykMDPe0MOGWSKuxnii2jBPb33V5A==}
+  '@isolated-vm/experimental-linux-arm64-musl@0.0.18':
+    resolution: {integrity: sha512-vj3Gswlwims1kT5W9B3Tq20I2xFbLdQjEfpaMIKxIWsr1WIdV7JtkBzscwTRutc6F0jvGSOGjwEf6CO6AmcG+Q==}
+    engines: {node: '>=24.16.0 <25 || >=26.1.0'}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@isolated-vm/experimental-linux-x64-gnu@0.0.17':
-    resolution: {integrity: sha512-Hp7d1oQFKUfLYKq2YYkjsPtB3ELWosbK5qzWhKyB63/eaCEk+DmP5huX9WsdJAEX7AeSGUl24Ql11oKAtbgKcw==}
+  '@isolated-vm/experimental-linux-x64-gnu@0.0.18':
+    resolution: {integrity: sha512-sbPqQTjuZrKqb81R0amuCHQ1yXDujVUo0GHBpCqaSDFW76EwZKmnZGXk+20kIvdtmudhcAtNKlsWiCIQeryAmQ==}
+    engines: {node: '>=24.16.0 <25 || >=26.1.0'}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@isolated-vm/experimental-linux-x64-musl@0.0.17':
-    resolution: {integrity: sha512-Ds2iL7GtcFGT8HcFf6a+yFx1RJrLmDuUs1gOX3saQXA7pDOXoI76hIjLniDc/N/vAz/AYoDP5mrDkd668buIgA==}
+  '@isolated-vm/experimental-linux-x64-musl@0.0.18':
+    resolution: {integrity: sha512-tmeSnurOP0phywTRstvVDKh2sDNaSmu2QbOvccxSiVVq1SD8JwtI1QBdBjw9Et65R4KoOtzwuHDwbxBGc9jB1g==}
+    engines: {node: '>=24.16.0 <25 || >=26.1.0'}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@isolated-vm/experimental-win32-x64@0.0.17':
-    resolution: {integrity: sha512-z+hFOuWsdKJOmXke3Z3VPckW9PGupkAnzVxYMxIXqU+tqPKzlakSStIhFzPmQDB/z93Sh37R5BPgjrvVjaHVMg==}
+  '@isolated-vm/experimental-win32-x64@0.0.18':
+    resolution: {integrity: sha512-8flWX9QtW55jaGaMfSJK8URx8Z1mz4jrjaOGDBA1mWls76hQ8f1rXYrk1WOEQ3cQYnz8Cp9DkEamQ1O9Z05giA==}
+    engines: {node: '>=24.16.0 <25 || >=26.1.0'}
     cpu: [x64]
     os: [win32]
 
-  '@isolated-vm/experimental@0.0.17':
-    resolution: {integrity: sha512-snkMkHCikNhCcI3Mw933Gnj8efhRPQysssYDRDRMzVnfbvLb7DoxDYkHRZju8e+c26D+h9kGWcq+MROhi57ZlQ==}
+  '@isolated-vm/experimental@0.0.18':
+    resolution: {integrity: sha512-SC0n/HExQsB1nXNlm7Jyu0ikbuv2Rj42jGVwtzo0GdfhBuXx5WeXOoNRi7Kne2N/txU72J4EDq5kHAx4Cqf7HA==}
+    engines: {node: '>=24.16.0 <25 || >=26.1.0'}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -2713,26 +2727,26 @@ packages:
 
 snapshots:
 
-  '@auto_js/js@0.0.16':
+  '@auto_js/js@0.0.17':
     dependencies:
-      '@auto_js/utility': 0.0.15
+      '@auto_js/utility': 0.0.16
 
-  '@auto_js/napi@0.0.16':
+  '@auto_js/napi@0.0.17':
     dependencies:
-      '@auto_js/js': 0.0.16
+      '@auto_js/js': 0.0.17
       '@auto_js/napi_exports': 0.0.15
-      '@auto_js/v8_exports': 0.0.13
+      '@auto_js/v8_exports': 0.0.14
 
   '@auto_js/napi_exports@0.0.15': {}
 
-  '@auto_js/utility@0.0.15': {}
+  '@auto_js/utility@0.0.16': {}
 
-  '@auto_js/v8@0.0.16':
+  '@auto_js/v8@0.0.17(patch_hash=ea9d3a48c14d656be3b19760a089641b72da43d4b8d815d002253732c0cc9c91)':
     dependencies:
-      '@auto_js/js': 0.0.16
-      '@auto_js/v8_exports': 0.0.13
+      '@auto_js/js': 0.0.17
+      '@auto_js/v8_exports': 0.0.14
 
-  '@auto_js/v8_exports@0.0.13': {}
+  '@auto_js/v8_exports@0.0.14': {}
 
   '@babel/code-frame@7.29.7':
     dependencies:
@@ -3054,34 +3068,38 @@ snapshots:
     optionalDependencies:
       '@types/node': 26.6.4
 
-  '@isolated-vm/experimental-darwin-arm64@0.0.17':
+  '@isolated-vm/experimental-darwin-arm64@0.0.18':
     optional: true
 
-  '@isolated-vm/experimental-linux-arm64-gnu@0.0.17':
+  '@isolated-vm/experimental-darwin-x64@0.0.18':
     optional: true
 
-  '@isolated-vm/experimental-linux-arm64-musl@0.0.17':
+  '@isolated-vm/experimental-linux-arm64-gnu@0.0.18':
     optional: true
 
-  '@isolated-vm/experimental-linux-x64-gnu@0.0.17':
+  '@isolated-vm/experimental-linux-arm64-musl@0.0.18':
     optional: true
 
-  '@isolated-vm/experimental-linux-x64-musl@0.0.17':
+  '@isolated-vm/experimental-linux-x64-gnu@0.0.18':
     optional: true
 
-  '@isolated-vm/experimental-win32-x64@0.0.17':
+  '@isolated-vm/experimental-linux-x64-musl@0.0.18':
     optional: true
 
-  '@isolated-vm/experimental@0.0.17':
+  '@isolated-vm/experimental-win32-x64@0.0.18':
+    optional: true
+
+  '@isolated-vm/experimental@0.0.18':
     dependencies:
       '@loaderkit/resolve': 1.0.7
     optionalDependencies:
-      '@isolated-vm/experimental-darwin-arm64': 0.0.17
-      '@isolated-vm/experimental-linux-arm64-gnu': 0.0.17
-      '@isolated-vm/experimental-linux-arm64-musl': 0.0.17
-      '@isolated-vm/experimental-linux-x64-gnu': 0.0.17
-      '@isolated-vm/experimental-linux-x64-musl': 0.0.17
-      '@isolated-vm/experimental-win32-x64': 0.0.17
+      '@isolated-vm/experimental-darwin-arm64': 0.0.18
+      '@isolated-vm/experimental-darwin-x64': 0.0.18
+      '@isolated-vm/experimental-linux-arm64-gnu': 0.0.18
+      '@isolated-vm/experimental-linux-arm64-musl': 0.0.18
+      '@isolated-vm/experimental-linux-x64-gnu': 0.0.18
+      '@isolated-vm/experimental-linux-x64-musl': 0.0.18
+      '@isolated-vm/experimental-win32-x64': 0.0.18
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
@@ -3542,9 +3560,9 @@ snapshots:
   '@xxscreeps/pathfinder-win32-x64@0.6.0':
     optional: true
 
-  '@xxscreeps/pathfinder@0.6.0(@isolated-vm/experimental@0.0.17)(isolated-vm@7.0.1)':
+  '@xxscreeps/pathfinder@0.6.0(@isolated-vm/experimental@0.0.18)(isolated-vm@7.0.1)':
     optionalDependencies:
-      '@isolated-vm/experimental': 0.0.17
+      '@isolated-vm/experimental': 0.0.18
       '@xxscreeps/pathfinder-darwin-arm64': 0.6.0
       '@xxscreeps/pathfinder-linux-arm64-gnu': 0.6.0
       '@xxscreeps/pathfinder-linux-arm64-musl': 0.6.0

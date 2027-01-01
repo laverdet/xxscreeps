@@ -1,4 +1,5 @@
 import type { AbstractModule } from '@isolated-vm/experimental';
+import type ivm from 'isolated-vm';
 import * as crypto from 'node:crypto';
 import * as fs from 'node:fs/promises';
 import * as util from 'node:util';
@@ -6,7 +7,6 @@ import { Agent, Capability, expect, expectComplete } from '@isolated-vm/experime
 import { bindLinker, makeCachedLoader, makeCompositeLinker, makeRealmLinker } from '@isolated-vm/experimental/utility/linker';
 import { resolve } from '@loaderkit/resolve/esm';
 import { defaultAsyncFileSystem } from '@loaderkit/resolve/fs';
-import ivm from 'isolated-vm';
 import { loadTerrain, search } from 'xxscreeps/driver/pathfinder/pathfinder.js';
 import { Fn } from 'xxscreeps/functional/fn.js';
 import { World } from 'xxscreeps/game/map.js';
@@ -214,6 +214,7 @@ if (process.argv.includes('--with-sandbox')) {
 } else if (process.argv.includes('--with-isolated-vm')) {
 	// Legacy `isolated-vm` module. The host callback and native module are globals which the virtual
 	// modules re-export.
+	const { default: ivm } = await import('isolated-vm');
 	const { module: pathfinderModule } = await import('@xxscreeps/pathfinder/legacy-vm');
 	const isolate = new ivm.Isolate();
 	const context = await isolate.createContext();

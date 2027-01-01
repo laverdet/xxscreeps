@@ -1,5 +1,6 @@
 // macos:
-// CC=/opt/homebrew/Cellar/llvm/22.1.0/bin/clang CXX=/opt/homebrew/Cellar/llvm/22.1.0/bin/clang++ cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_MODULE_PATH="$(pnpm exec auto_js cmake-include)" -DCMAKE_CXX_STDLIB_MODULES_JSON=/opt/homebrew/opt/llvm/lib/c++/libc++.modules.json -G Ninja -B build && ninja -C build
+// TODO: does Debug mode work again after module attachment fix
+// CC=clang CXX=clang++ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_MODULE_PATH="$(pnpm exec auto_js cmake-include)" -DCMAKE_CXX_STDLIB_MODULES_JSON=/opt/homebrew/opt/llvm/lib/c++/libc++.modules.json -G Ninja -B build && ninja -C build
 // linux:
 // CC=clang-22 CXX=clang++-22 cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_MODULE_PATH="$(pnpm exec auto_js cmake-include)" -G Ninja -B build && ninja -C build
 

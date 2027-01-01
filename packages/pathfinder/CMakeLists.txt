@@ -1,16 +1,10 @@
 message(STATUS "Cmake version: ${CMAKE_VERSION}")
 
 # `import std` configuration (before project)
-cmake_minimum_required(VERSION 4.0.0 FATAL_ERROR)
+cmake_minimum_required(VERSION 4.4.0 FATAL_ERROR)
 set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 if (CMAKE_VERSION VERSION_LESS "4.5.0")
-	if (CMAKE_VERSION VERSION_GREATER_EQUAL "4.4.0")
-		set(CMAKE_EXPERIMENTAL_CXX_IMPORT_STD "f35a9ac6-8463-4d38-8eec-5d6008153e7d")
-	elseif (CMAKE_VERSION VERSION_GREATER_EQUAL "4.3.0")
-		set(CMAKE_EXPERIMENTAL_CXX_IMPORT_STD "451f2fe2-a8a2-47c3-bc32-94786d8fc91b")
-	else()
-		set(CMAKE_EXPERIMENTAL_CXX_IMPORT_STD "d0edc3af-4c50-42ea-a356-e2862fe7a444")
-	endif()
+	set(CMAKE_EXPERIMENTAL_CXX_IMPORT_STD "f35a9ac6-8463-4d38-8eec-5d6008153e7d")
 endif()
 set(CMAKE_CXX_EXTENSIONS OFF)
 if(LINUX)
@@ -55,8 +49,6 @@ add_link_options(-Wl,--icf=all)
 if(LINUX)
 	# Not supported in ld64 [darwin], or lld-link [windows]
 	add_link_options(-Wl,--gc-sections)
-	# TODO: auto_js `std::format` dep
-	add_link_options(-static-libstdc++)
 endif()
 
 # performance-guided optimizations
@@ -110,6 +102,7 @@ target_sources(${pathfinder}
 		src/room.cc
 		src/utility.cc
 	PRIVATE
+		src/glibcxx.cc
 		src/main.cc
 )
 

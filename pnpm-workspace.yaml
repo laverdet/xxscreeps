@@ -27,6 +27,7 @@ minimumReleaseAgeExclude:
   - '@loaderkit/resolve@1.0.7'
 
 patchedDependencies:
+  '@auto_js/v8@0.0.17': patches/@auto_js__v8@0.0.17.patch
   lodash-es: patches/lodash-es.patch
 
 storeDir: ./.pnpm-store

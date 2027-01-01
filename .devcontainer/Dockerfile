@@ -6,7 +6,7 @@ RUN <<DONE
 	# redis >=8.2 or whatever
 	apt update
 	apt install -y curl gpg
-	curl -fsSL https://packages.redis.io/gpg | gpg --dearmor -o /usr/share/keyrings/redis-archive-keyring.gpg
+	curl -fsSL https://packages.redis.io/keys/deb | gpg --dearmor --yes -o /usr/share/keyrings/redis-archive-keyring.gpg
 	chmod 644 /usr/share/keyrings/redis-archive-keyring.gpg
 	echo "deb [signed-by=/usr/share/keyrings/redis-archive-keyring.gpg] https://packages.redis.io/deb trixie main" > /etc/apt/sources.list.d/redis.list
 
@@ -40,9 +40,5 @@ RUN <<DONE
 	# Symlink clang binaries
 	for name in /usr/bin/clang*-$LLVM_VERSION; do ln -s "$name" "${name%-$LLVM_VERSION}"; done
 	for name in /usr/bin/llvm-$LLVM_VERSION; do ln -s "$name" "${name%-$LLVM_VERSION}"; done
-
-	# By the way if you are reading this you can automatically import dotfiles. So like, I have all my
-	# local aliases, gitignore, bash_profile, and so on setup in the Docker container.
-	# https://code.visualstudio.com/docs/devcontainers/containers#_personalizing-with-dotfile-repositories
 DONE
 EXPOSE 21025/tcp
